@@ -32,10 +32,6 @@ ecrire("style.css", lire("style.css"));
 ecrire("logo.svg", svg(logo(GRAND), ` color="${ENCRE}"`));
 ecrire("logo-petit.svg", svg(logo(PETIT), ` color="${ENCRE}"`));
 ecrire("icone.svg", svg(`<rect width="100" height="100" rx="20" fill="${ENCRE}"/><g color="#fff" transform="translate(13 13) scale(.74)">${logo(PETIT)}</g>`));
-// L'image de profil : le G en encre sur le jaune de Gratialis. Variante sur encre, pour les fonds clairs.
-const JAUNE = "#f7b500";
-const avatar = (fond: string, trait: string) =>
-  svg(`<rect width="100" height="100" fill="${fond}"/><g color="${trait}" transform="translate(19.5 19.5) scale(.62)">${logo(GRAND)}</g>`, ' width="1024" height="1024"');
-ecrire("avatar.svg", avatar(JAUNE, ENCRE));
-ecrire("avatar-encre.svg", avatar(ENCRE, "#fff"));
+// L'image de profil : le G blanc sur l'encre.
+ecrire("avatar.svg", svg(`<rect width="100" height="100" fill="${ENCRE}"/><g color="#fff" transform="translate(19.5 19.5) scale(.62)">${logo(GRAND)}</g>`, ' width="1024" height="1024"'));
 console.log("dist/ prêt");

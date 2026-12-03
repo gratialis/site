@@ -13,7 +13,6 @@
   --filet: #dfe5eb;
   /* Le plomb du vitrail : ce qui sertit les carreaux. */
   --plomb: #16202b;
-  --jaune: #f7b500;
   --or: #e0b23e;
   --bleu: #1b3878;
   --vert: #1e7a46;
@@ -91,7 +90,7 @@ nav a:hover { text-decoration: underline; }
 .theophile { background: #1b3878; color: #fff; --seconde: "Public Sans"; }
 .calendrier { background: #1e7a46; color: #fff; --seconde: Inter; }
 .cantualis { background: #5b3a8e; color: #fff; --seconde: Inter; }
-.heure-route { background: #d2491f; color: #fff; --seconde: Inter; }
+.heure-route { background: #c7421a; color: #fff; --seconde: Inter; }
 .famille b, .signature b { font-family: var(--titres); font-weight: 600; }
 .famille span, .signature span { font-family: var(--seconde), system-ui, sans-serif; }
 
