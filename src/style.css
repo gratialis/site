@@ -40,11 +40,8 @@ nav a { text-decoration: none; }
 nav a:hover { text-decoration: underline; }
 .tete { display: flex; justify-content: space-between; align-items: center; }
 
-/* Le haut de la page. Le jour : « Lumière », jaune et encre. La nuit : « Nuit et or », encre, blanc et or. */
-.haut { --fond: var(--jaune); --trait: var(--encre); --grand: var(--encre); --appui: var(--encre); position: relative; overflow: hidden; background: var(--fond); color: var(--trait); min-height: min(100vh, 780px); display: flex; flex-direction: column; }
-@media (prefers-color-scheme: dark) {
-  .haut { --fond: #16202b; --trait: #fff; --grand: var(--or); --appui: var(--or); }
-}
+/* Le haut de la page, « Nuit et or » : encre, blanc et or, quel que soit le mode de l'appareil. */
+.haut { --fond: #16202b; --trait: #fff; --grand: var(--or); --appui: var(--or); position: relative; overflow: hidden; background: var(--fond); color: var(--trait); min-height: min(100vh, 780px); display: flex; flex-direction: column; }
 .haut > .w { position: relative; width: 100%; }
 .geant { position: absolute; right: max(-40px, calc((100vw - 1360px) / 2 - 40px)); top: 50%; translate: 0 -50%; width: min(45vw, 610px); color: var(--grand); }
 .barre { display: flex; justify-content: space-between; align-items: center; padding-top: 26px; }
@@ -68,6 +65,9 @@ nav a:hover { text-decoration: underline; }
 .appli p { font-family: var(--seconde), system-ui, sans-serif; font-size: 18px; margin: 0 0 12px; max-width: 30em; }
 .appli .etat { opacity: .85; }
 .appli .image { padding: 56px var(--marge) 0 40px; display: grid; place-items: end center; }
+.essayer { align-self: start; margin-top: 14px; padding: 12px 22px; border-radius: 999px; background: #fff; color: var(--teinte); font: 600 19px/1.2 var(--titres); text-decoration: none; }
+.essayer:hover { text-decoration: underline; text-underline-offset: 3px; }
+.essayer:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .telephone { width: 270px; height: 384px; object-fit: cover; object-position: top; border-radius: 30px 30px 0 0; border: 7px solid #0f1620; border-bottom: 0; }
 .ecran { width: 100%; max-width: 540px; height: 340px; object-fit: cover; object-position: top left; border-radius: 10px 10px 0 0; }
 

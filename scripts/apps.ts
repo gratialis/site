@@ -12,6 +12,8 @@ export interface App {
   /** Son signe au centre de l'anneau : une clé de signes.ts. */
   signe: string;
   image?: { fichier: string; alt: string; forme: "telephone" | "ecran" };
+  /** Où l'essayer, quand une version est en ligne. */
+  lien?: { adresse: string; texte: string };
 }
 
 export const APPS: App[] = [
@@ -19,7 +21,8 @@ export const APPS: App[] = [
     id: "theophile",
     nom: "Théophile",
     description: "Lire le Catéchisme de l’Église catholique, y chercher un passage et poser ses questions.",
-    etat: "En préparation",
+    etat: "En bêta",
+    lien: { adresse: "https://cec.paul-emile-robert.fr", texte: "Essayer la bêta de Théophile" },
     teinte: "#1b3878",
     seconde: "Public Sans",
     signe: "livre",
@@ -49,7 +52,8 @@ export const APPS: App[] = [
     id: "heure-route",
     nom: "Heure Route",
     description: "Trouver la méditation juste pour la route de ce soir, en la cherchant avec ses propres mots.",
-    etat: "En préparation",
+    etat: "En bêta",
+    lien: { adresse: "https://heure-route.paul-emile-robert.fr", texte: "Essayer la bêta d’Heure Route" },
     teinte: "#c7421a",
     seconde: "Inter",
     signe: "boussole",
@@ -68,7 +72,7 @@ export const blocs = (apps: App[]): string =>
     .map(
       (a) =>
         `<section class="appli" id="${a.id}" style="--teinte:${a.teinte};--point:#fff;--seconde:'${a.seconde}'">` +
-        `<div class="texte">${signe(a)}<h2>${a.nom}</h2><p>${a.description}</p><p class="etat">${a.etat}</p></div>` +
+        `<div class="texte">${signe(a)}<h2>${a.nom}</h2><p>${a.description}</p><p class="etat">${a.etat}</p>${a.lien ? `<a class="essayer" href="${a.lien.adresse}">${a.lien.texte}</a>` : ""}</div>` +
         (a.image ? `<div class="image"><img class="${a.image.forme}" src="ecrans/${a.image.fichier}" alt="${a.image.alt}" loading="lazy"></div>` : "") +
         `</section>`,
     )
