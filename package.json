@@ -1,0 +1,6 @@
+{
+  "name": "gratialis-site",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node scripts/construire.ts" }
+}

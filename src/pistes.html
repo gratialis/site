@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gratialis : une famille, trois pistes</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>
+.pistes main { padding-top: 56px; padding-bottom: 110px; max-width: 1304px; }
+.pistes h1 { font-size: 56px; font-weight: 600; line-height: 1.05; letter-spacing: -.012em; margin: 0 0 14px; }
+.pistes h2 { font-size: 36px; font-weight: 600; margin: 0 0 6px; }
+.pistes section { margin-top: 84px; }
+.pistes h3 { font: 600 24px/1.2 var(--titres); margin: 30px 0 12px; }
+.pistes section > p { margin: 0 0 22px; max-width: 38em; }
+.famille-icones { display: flex; gap: 22px; flex-wrap: wrap; }
+.famille-icones figure { margin: 0; width: 150px; font-size: 17px; }
+.famille-icones figcaption { margin-top: 10px; }
+.famille-icones figcaption span { display: block; color: var(--doux); font-size: 16px; }
+.ic { display: grid; place-items: center; aspect-ratio: 1; border-radius: 22%; }
+.ic svg { width: 66%; }
+.famille-icones.grandes figure { width: 260px; }
+.signatures { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 40px; max-width: 980px; }
+.signature { display: flex; align-items: center; gap: 20px; background: none !important; color: var(--encre) !important; }
+.signature .ic { width: 84px; flex: none; }
+.signature b { display: block; font-size: 38px; line-height: 1.05; }
+.signature span { display: block; font-size: 18px; margin-top: 4px; }
+.signature small { display: block; font: 15px/1.4 "Ysabeau Office", sans-serif; color: var(--doux); margin-top: 4px; }
+.signature.gratialis { --seconde: "Ysabeau Office"; }
+.ic.bord { border: 1px solid var(--filet); }
+
+.cadre { position: relative; height: 620px; border-radius: 18px; overflow: hidden; }
+.cadre .tete { padding: 28px 44px 0; }
+.cadre .marque { font-size: 30px; }
+.cadre .marque svg { width: 36px; }
+.cadre nav { font-size: 18px; }
+.accroche { font: 700 88px/.98 var(--titres); letter-spacing: -.022em; margin: 0; }
+.suite { font: 500 24px/1.3 var(--titres); margin: 24px 0 0; max-width: 22em; }
+.source { font-size: 17px; margin: 14px 0 0; opacity: .8; }
+.bloc { position: absolute; left: 44px; bottom: 44px; }
+
+/* 1. Lumière */
+.lumiere { background: #f7b500; color: #16202b; }
+.lumiere .geant { position: absolute; right: -36px; top: 34px; width: 552px; }
+
+/* 2. Vitrail */
+.vitrail { background: #16202b; display: grid; grid-template-columns: 1.5fr 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 8px; padding: 8px; }
+.vitrail > div { position: relative; }
+.vitrail .grand-verre { grid-row: 1 / 3; background: #f7b500; color: #16202b; border-radius: 12px; }
+.vitrail .grand-verre .tete { padding: 22px 34px 0; }
+.vitrail .grand-verre .bloc { left: 34px; bottom: 40px; }
+.vitrail .accroche { font-size: 70px; }
+.vitrail .suite { max-width: 17em; }
+.vitrail .suite { font-size: 22px; }
+.verre { color: #fff; padding: 22px 24px; display: flex; flex-direction: column; justify-content: space-between; border-radius: 12px; }
+.verre svg { width: 96px; }
+.verre b { font: 600 27px/1.1 var(--titres); display: block; }
+.verre span { font-size: 16px; opacity: .9; }
+.verre.a { background: #1b3878; }
+.verre.b { background: #1e7a46; border-top-right-radius: 150px; }
+.verre.c { background: #5b3a8e; }
+.verre.d { background: #d2491f; border-bottom-right-radius: 150px; }
+
+/* 3. Nuit et or */
+.nuit { background: #16202b; color: #fff; }
+.nuit .geant { position: absolute; right: -36px; top: 34px; width: 552px; color: #e0b23e; }
+.nuit .suite { color: #e0b23e; }
+</style>
+</head>
+<body class="pistes">
+<!--symboles-->
+<main class="w">
+  <h1>Gratialis : une famille, trois pistes</h1>
+  <p class="chapeau">D’abord l’idée qui relie l’association et ses applications. Ensuite trois ambiances pour le site, à choisir à l’œil.</p>
+
+  <section>
+    <h2>La famille : un anneau, un signe</h2>
+    <p>Toutes les icônes partagent le même anneau ouvert. Au centre, chacune a son signe. Le Calendrier a déjà son anneau et son point : il entre dans la famille sans presque rien changer.</p>
+    <div class="famille-icones">
+      <figure><div class="ic" style="background:#16202b;color:#fff"><svg viewBox="0 0 100 100"><use href="#s-logo"/></svg></div><figcaption>Gratialis<span>La croix ferme le G</span></figcaption></figure>
+      <figure><div class="ic" style="background:#1b3878;color:#fff"><svg viewBox="0 0 100 100"><use href="#s-anneau"/><use href="#s-livre"/></svg></div><figcaption>Théophile<span>Le livre ouvert</span></figcaption></figure>
+      <figure><div class="ic bord" style="background:#fff;color:#1c1c1e"><svg viewBox="0 0 100 100"><use href="#s-anneau"/><use href="#s-point"/></svg></div><figcaption>Calendrier liturgique<span>Le point du jour</span></figcaption></figure>
+      <figure><div class="ic" style="background:#5b3a8e;color:#fff"><svg viewBox="0 0 100 100"><use href="#s-anneau"/><use href="#s-croche"/></svg></div><figcaption>Cantualis<span>La note</span></figcaption></figure>
+      <figure><div class="ic" style="background:#d2491f;color:#fff"><svg viewBox="0 0 100 100"><use href="#s-anneau"/><use href="#s-boussole"/></svg></div><figcaption>Heure Route<span>La boussole</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Les lettres : une commune, une seconde au choix</h2>
+    <p>Le nom de chaque application est en Ysabeau, la police de Gratialis. En dessous, chaque application garde sa seconde police, celle qu’elle utilise déjà pour le texte.</p>
+    <div class="signatures">
+      <div class="signature gratialis"><div class="ic" style="background:#16202b;color:#fff"><svg viewBox="0 0 100 100"><use href="#s-logo"/></svg></div><div><b>Gratialis</b><span>Des applications catholiques gratuites.</span><small>Ysabeau, puis Ysabeau Office</small></div></div>
+      <div class="signature theophile"><div class="ic" style="background:#1b3878;color:#fff"><svg viewBox="0 0 100 100"><use href="#s-anneau"/><use href="#s-livre"/></svg></div><div><b>Théophile</b><span>Le Catéchisme dans votre poche.</span><small>Ysabeau, puis Public Sans</small></div></div>
+      <div class="signature calendrier"><div class="ic bord" style="background:#fff;color:#1c1c1e"><svg viewBox="0 0 100 100"><use href="#s-anneau"/><use href="#s-point"/></svg></div><div><b>Calendrier liturgique</b><span>Le jour que l’Église célèbre.</span><small>Ysabeau, puis Inter</small></div></div>
+      <div class="signature cantualis"><div class="ic" style="background:#5b3a8e;color:#fff"><svg viewBox="0 0 100 100"><use href="#s-anneau"/><use href="#s-croche"/></svg></div><div><b>Cantualis</b><span>Le chant liturgique, simplement.</span><small>Ysabeau, puis Inter</small></div></div>
+      <div class="signature heure-route"><div class="ic" style="background:#d2491f;color:#fff"><svg viewBox="0 0 100 100"><use href="#s-anneau"/><use href="#s-boussole"/></svg></div><div><b>Heure Route</b><span>La parole juste pour la route de ce soir.</span><small>Ysabeau, puis Inter</small></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Piste 1. Lumière</h2>
+    <p>Un jaune franc et de l’encre. Joyeux, rare pour un site catholique, visible de loin.</p>
+    <div class="cadre lumiere">
+      <svg class="geant" viewBox="0 0 100 100" aria-hidden="true"><use href="#s-logo"/></svg>
+      <div class="tete"><span class="marque"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s-logo"/></svg>Gratialis</span></div>
+      <div class="bloc">
+        <p class="accroche">Reçu<br>gratuitement.<br>Donné<br>gratuitement.</p>
+        <p class="suite">Des applications catholiques gratuites et sans publicité, pour connaître la foi, prier et chanter.</p>
+        <p class="source">D’après Matthieu 10, 8</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Piste 2. Vitrail</h2>
+    <p>Des verres de couleur sertis d’encre. Chaque application a son verre : on voit la famille dès l’arrivée. Cela suppose de donner une couleur vive à Cantualis et à Heure Route.</p>
+    <div class="cadre vitrail">
+      <div class="grand-verre">
+        <div class="tete"><span class="marque"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s-logo"/></svg>Gratialis</span></div>
+        <div class="bloc">
+          <p class="accroche">Reçu<br>gratuitement.<br>Donné<br>gratuitement.</p>
+          <p class="suite">Des applications catholiques gratuites et sans publicité.</p>
+        </div>
+      </div>
+      <div class="verre a"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s-anneau"/><use href="#s-livre"/></svg><div><b>Théophile</b><span>Le Catéchisme</span></div></div>
+      <div class="verre b"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s-anneau"/><use href="#s-point" style="--point:#fff"/></svg><div><b>Calendrier liturgique</b><span>Le jour de l’Église</span></div></div>
+      <div class="verre c"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s-anneau"/><use href="#s-croche"/></svg><div><b>Cantualis</b><span>Les chants de la messe</span></div></div>
+      <div class="verre d"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s-anneau"/><use href="#s-boussole"/></svg><div><b>Heure Route</b><span>Les méditations de route</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Piste 3. Nuit et or</h2>
+    <p>De l’encre, du blanc et un or. Plus posé, plus solennel.</p>
+    <div class="cadre nuit">
+      <svg class="geant" viewBox="0 0 100 100" aria-hidden="true"><use href="#s-logo"/></svg>
+      <div class="tete"><span class="marque"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s-logo"/></svg>Gratialis</span></div>
+      <div class="bloc">
+        <p class="accroche">Reçu<br>gratuitement.<br>Donné<br>gratuitement.</p>
+        <p class="suite">Des applications catholiques gratuites et sans publicité, pour connaître la foi, prier et chanter.</p>
+        <p class="source">D’après Matthieu 10, 8</p>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

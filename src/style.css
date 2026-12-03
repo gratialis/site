@@ -1,0 +1,156 @@
+@font-face { font-family: Ysabeau; src: url(polices/ysabeau-latin-wght-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Ysabeau Office"; src: url(polices/ysabeau-office-latin-wght-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Ysabeau Office"; src: url(polices/ysabeau-office-latin-wght-italic.woff2) format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
+/* La seconde police de chaque application : Public Sans pour Théophile, Inter pour les trois autres. */
+@font-face { font-family: "Public Sans"; src: url(polices/public-sans-latin-wght-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Inter; src: url(polices/inter-latin-wght-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+
+:root {
+  --encre: #16202b;
+  --papier: #fff;
+  --texte: #16202b;
+  --doux: #4d5a68;
+  --filet: #dfe5eb;
+  /* Le plomb du vitrail : ce qui sertit les carreaux. */
+  --plomb: #16202b;
+  --jaune: #f7b500;
+  --or: #e0b23e;
+  --bleu: #1b3878;
+  --vert: #1e7a46;
+  --violet: #5b3a8e;
+  --orange: #c7421a;
+  --titres: Ysabeau, "Ysabeau Office", system-ui, sans-serif;
+}
+/* Nuit et or : la page d'accueil en sombre. */
+@media (prefers-color-scheme: dark) {
+  .accueil { --papier: #16202b; --texte: #fff; --doux: #b8c2cd; --filet: #2c3947; --plomb: #0b1016; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--papier); color: var(--texte); font: 19px/1.55 "Ysabeau Office", system-ui, sans-serif; }
+svg, img { display: block; }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.w { max-width: 1160px; margin: 0 auto; padding-inline: 32px; }
+h1, h2 { font-family: var(--titres); }
+
+.marque { display: flex; align-items: center; gap: 12px; font: 600 34px/1 var(--titres); text-decoration: none; }
+.marque svg { width: 40px; }
+nav { display: flex; gap: 30px; }
+nav a { text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+.tete { display: flex; justify-content: space-between; align-items: center; }
+
+/* Le haut de la page. Le jour : « Lumière », jaune et encre. La nuit : « Nuit et or », encre, blanc et or. */
+.haut { --fond: var(--jaune); --trait: var(--encre); --grand: var(--encre); --appui: var(--encre); position: relative; overflow: hidden; background: var(--fond); color: var(--trait); min-height: min(100vh, 780px); display: flex; flex-direction: column; }
+@media (prefers-color-scheme: dark) {
+  .haut { --fond: #16202b; --trait: #fff; --grand: var(--or); --appui: var(--or); }
+}
+.haut > .w { position: relative; width: 100%; }
+.geant { position: absolute; right: max(-40px, calc((100vw - 1360px) / 2 - 40px)); top: 50%; translate: 0 -50%; width: min(45vw, 610px); color: var(--grand); }
+.barre { display: flex; justify-content: space-between; align-items: center; padding-top: 26px; }
+.accroche { margin-top: auto !important; padding-top: 48px; padding-bottom: 56px; }
+.accroche h1 { font: 700 clamp(50px, 6.9vw, 100px)/.98 var(--titres); letter-spacing: -.022em; margin: 0; }
+.suite { font: 500 25px/1.3 var(--titres); margin: 26px 0 0; max-width: 19em; color: var(--appui); }
+.source { font-size: 17px; margin: 12px 0 0; }
+
+.intro { font: 500 34px/1.3 var(--titres); padding-top: 80px; padding-bottom: 72px; padding-right: max(32px, 22%); margin: 0 auto; text-wrap: pretty; }
+
+/* Les applications : la suite du vitrail. Un grand carreau par application, à sa couleur ;
+   le nom en Ysabeau, le texte dans la seconde police de l'application. */
+#apps { background: var(--plomb); padding: 8px; display: grid; gap: 8px; }
+.appli { background: var(--teinte); color: #fff; border-radius: 12px; display: grid; grid-template-columns: 1fr 1fr; min-height: 440px; overflow: hidden; --marge: max(32px, calc((100vw - 1112px) / 2)); }
+.appli > * { min-width: 0; }
+.appli:first-child { border-top-right-radius: 140px; }
+.appli:last-child { border-bottom-left-radius: 140px; }
+.appli .texte { padding: 56px 40px 56px var(--marge); display: flex; flex-direction: column; justify-content: center; }
+.appli .texte svg { width: 76px; margin-bottom: 26px; }
+.appli h2 { font-size: 56px; font-weight: 600; line-height: 1.02; letter-spacing: -.012em; margin: 0 0 16px; }
+.appli p { font-family: var(--seconde), system-ui, sans-serif; font-size: 18px; margin: 0 0 12px; max-width: 30em; }
+.appli .etat { opacity: .85; }
+.appli .image { padding: 56px var(--marge) 0 40px; display: grid; place-items: end center; }
+.telephone { width: 270px; height: 384px; object-fit: cover; object-position: top; border-radius: 30px 30px 0 0; border: 7px solid #0f1620; border-bottom: 0; }
+.ecran { width: 100%; max-width: 540px; height: 340px; object-fit: cover; object-position: top left; border-radius: 10px 10px 0 0; }
+
+.regles { display: grid; grid-template-columns: 1fr 1.15fr; gap: 64px; padding-top: 96px; }
+.regles h2, .asso h2 { font-size: 40px; font-weight: 600; line-height: 1.1; margin: 0; }
+.regles p { margin: 0 0 16px; max-width: 32em; }
+.regles b { font-family: var(--titres); font-size: 23px; font-weight: 600; }
+.asso { display: grid; grid-template-columns: 1fr 1.15fr; gap: 20px 64px; padding-top: 96px; padding-bottom: 120px; }
+.asso blockquote { margin: 0; font: 600 40px/1.12 var(--titres); letter-spacing: -.01em; text-wrap: balance; }
+.asso cite { display: block; font: 400 18px/1.5 "Ysabeau Office", sans-serif; letter-spacing: 0; margin-top: 12px; color: var(--doux); }
+.asso > p { grid-column: 2; margin: 8px 0 0; max-width: 32em; }
+
+/* Le bas de page, nuit et or. */
+.pied { background: #16202b; color: #fff; padding: 64px 0; }
+.pied .w { display: flex; align-items: center; gap: 32px; }
+.pied svg { width: 112px; color: var(--or); flex: none; }
+.pied b { font: 600 34px/1 var(--titres); }
+.pied p { margin: 8px 0 0; color: #c8d0d9; }
+
+/* Les couleurs de la famille, pour la planche. */
+.theophile { background: #1b3878; color: #fff; --seconde: "Public Sans"; }
+.calendrier { background: #1e7a46; color: #fff; --seconde: Inter; }
+.cantualis { background: #5b3a8e; color: #fff; --seconde: Inter; }
+.heure-route { background: #d2491f; color: #fff; --seconde: Inter; }
+.famille b, .signature b { font-family: var(--titres); font-weight: 600; }
+.famille span, .signature span { font-family: var(--seconde), system-ui, sans-serif; }
+
+/* La planche de la direction artistique. */
+.planche main { padding-top: 56px; padding-bottom: 96px; }
+.planche h1 { font-size: 56px; font-weight: 600; line-height: 1.05; letter-spacing: -.012em; margin: 0 0 14px; }
+.planche .chapeau { font: 500 28px/1.3 var(--titres); max-width: 30em; margin: 0; }
+.planche section { margin-top: 72px; padding-top: 28px; border-top: 1px solid var(--filet); }
+.planche h2 { font-size: 34px; font-weight: 600; margin: 0 0 8px; }
+.planche section p { margin: 0 0 10px; max-width: 34em; }
+.planche .deux { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.paves { display: grid; grid-template-columns: repeat(4, 1fr); max-width: 760px; gap: 14px; margin-top: 26px; }
+.pave { aspect-ratio: 1; border-radius: 14px; display: grid; place-items: center; color: #fff; }
+.pave.clair { color: var(--encre); border: 1px solid var(--filet); }
+.pave svg { width: 62%; }
+.ligne { display: flex; justify-content: space-between; align-items: center; gap: 40px; margin-top: 40px; flex-wrap: wrap; }
+.marque.geante { font-size: 104px; gap: 26px; }
+.marque.geante svg { width: 116px; }
+.petits { display: flex; align-items: center; gap: 18px; }
+.petits p { margin: 0 0 0 8px; font-size: 17px; color: var(--doux); }
+.teintes { display: grid; grid-template-columns: repeat(4, 1fr); max-width: 760px; gap: 14px; margin-top: 26px; }
+.teintes div { display: flex; flex-direction: column; font-size: 17px; }
+.teintes i { height: 96px; border-radius: 14px; margin-bottom: 10px; }
+.teintes i.bordee { border: 1px solid #b9c2cc; }
+.teintes span { color: var(--doux); }
+.planche .note { margin-top: 18px; font-size: 17px; color: var(--doux); }
+.specimen .titre { font: 600 46px/1.05 var(--titres); margin: 0 0 16px; }
+.specimen .alphabet { font: 500 22px/1.35 var(--titres); color: var(--doux); margin: 0 0 16px; overflow-wrap: anywhere; }
+.famille { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 26px; }
+.famille div { border-radius: 14px; padding: 22px 20px; min-height: 150px; display: flex; flex-direction: column; justify-content: space-between; }
+.famille b { font-size: 27px; line-height: 1.1; }
+.famille span { font-size: 16px; opacity: .85; }
+
+@media (max-width: 900px) {
+  body { font-size: 18px; }
+  .w { padding-inline: 22px; }
+  nav { display: none; }
+  .haut { min-height: 0; }
+  .geant { width: 250px; right: -56px; top: 70px; translate: none; }
+  .accroche { padding-top: 260px; padding-bottom: 40px; }
+  .suite { font-size: 22px; }
+  .intro { font-size: 26px; padding: 52px 22px 48px; }
+  .appli, .regles, .asso, .planche .deux { grid-template-columns: 1fr; }
+  .regles, .asso { gap: 26px; }
+  .appli:first-child { border-top-right-radius: 90px; }
+  .appli:last-child { border-bottom-left-radius: 12px; }
+  .appli .texte { padding: 40px 24px 0; }
+  .appli .texte svg { width: 60px; margin-bottom: 20px; }
+  .appli h2 { font-size: 42px; }
+  .appli .image { padding: 32px 24px 0; }
+  .regles, .asso { padding-top: 64px; }
+  .asso { padding-bottom: 80px; }
+  .asso blockquote { font-size: 32px; }
+  .asso > p { grid-column: 1; }
+  .pied .w { align-items: start; gap: 22px; }
+  .pied svg { width: 76px; }
+  .planche h1 { font-size: 40px; }
+  .paves, .teintes { grid-template-columns: repeat(2, 1fr); }
+  .famille { grid-template-columns: 1fr 1fr; }
+  .marque.geante { font-size: 60px; gap: 16px; }
+  .marque.geante svg { width: 68px; }
+}
