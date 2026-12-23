@@ -30,26 +30,34 @@ export const FICHES: Record<string, Fiche> = {
       {
         titre: "Voir tout le plan d’un coup d’œil",
         texte: [
-          "Les quatre parties du Catéchisme tiennent sur une carte, avec les numéros de chaque chapitre. On touche un titre, on lit.",
-          "On connaît déjà le numéro ? On le tape dans la barre de recherche.",
+          "L’application s’ouvre sur le plan du Catéchisme : ses parties, ses chapitres et leurs numéros. On touche un titre, on lit.",
+          "On connaît déjà le numéro ? On le tape dans la recherche.",
         ],
         image: { fichier: "theophile-plan.jpg", alt: "Le plan du Catéchisme dans Théophile : la première partie, ses sections et ses chapitres, avec leurs numéros", forme: "telephone" },
       },
       {
         titre: "Suivre un renvoi sans perdre sa page",
         texte: [
-          "Un paragraphe en cite un autre, un verset ou un texte du concile Vatican II. Dans Théophile, ces références s’ouvrent.",
+          "Un paragraphe en cite un autre, un verset ou un texte du concile Vatican II. Dans Théophile, ces références s’ouvrent par-dessus la page.",
           "Sous chaque paragraphe, « Cité par » montre aussi ceux qui y renvoient.",
         ],
-        image: { fichier: "theophile-renvois.jpg", alt: "Le paragraphe 1819 du Catéchisme, avec ses renvois « Cf. » et « Cité par »", forme: "telephone" },
-      },
-      {
-        titre: "Garder ce qui compte",
-        texte: ["Dans l’application, on met un passage en favori, on y ajoute une note et on le range par thème. Le texte y est embarqué : il se lit sans réseau."],
+        image: { fichier: "theophile-renvois.jpg", alt: "Le texte du concile Vatican II cité au paragraphe 27, ouvert par-dessus la page", forme: "telephone" },
       },
       {
         titre: "Poser une question",
-        texte: ["« Combien y a-t-il de sacrements ? » Théophile répond et cite ses paragraphes. C’est une aide à la lecture : seul le texte du Catéchisme fait foi, et l’assistant ne remplace pas un prêtre."],
+        texte: [
+          "« Combien y a-t-il de sacrements ? » Théophile répond et cite ses paragraphes : on les touche pour les lire.",
+          "C’est une aide à la lecture. Seul le texte du Catéchisme fait foi, et l’assistant ne remplace pas un prêtre.",
+        ],
+        image: { fichier: "theophile-question.jpg", alt: "Théophile répond qu’il y a sept sacrements et cite les paragraphes 1210 et 774", forme: "telephone" },
+      },
+      {
+        titre: "Retrouver un passage",
+        texte: ["Un mot, plusieurs dans n’importe quel ordre, avec ou sans accents : les paragraphes les plus proches viennent en premier."],
+      },
+      {
+        titre: "Garder ce qui compte",
+        texte: ["Dans l’application, on pose un signet sur un passage, on y ajoute une note et des étiquettes. Le texte y est embarqué : il se lit sans réseau."],
       },
     ],
     pratique: [

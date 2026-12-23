@@ -28,7 +28,7 @@ export const APPS: App[] = [
     teinte: "#1b3878",
     seconde: "Public Sans",
     signe: "livre",
-    image: { fichier: "theophile.jpg", alt: "Une page du Catéchisme dans Théophile", forme: "telephone" },
+    image: { fichier: "theophile.jpg", alt: "Le chapitre « L’homme est capable de Dieu » dans Théophile", forme: "telephone" },
   },
   {
     id: "calendrier",
