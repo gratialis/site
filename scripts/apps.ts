@@ -14,8 +14,8 @@ export interface App {
   /** Son signe au centre de l'anneau : une clé de signes.ts. */
   signe: string;
   image?: Capture;
-  /** Où l'essayer, quand une version est en ligne. */
-  lien?: { adresse: string; texte: string };
+  /** Où l'essayer, quand une version est en ligne. `simple` : un lien souligné à la place du bouton. */
+  lien?: { adresse: string; texte: string; simple?: true };
 }
 
 export const APPS: App[] = [
@@ -55,7 +55,7 @@ export const APPS: App[] = [
     nom: "Heure Route",
     description: "Trouver la méditation juste pour la route de ce soir, en la cherchant avec ses propres mots.",
     etat: "En bêta",
-    lien: { adresse: "https://heure-route.paul-emile-robert.fr", texte: "Essayer la bêta d’Heure Route" },
+    lien: { adresse: "https://heure-route.paul-emile-robert.fr", texte: "Voir le site d’Heure Route", simple: true },
     teinte: "#c7421a",
     seconde: "Inter",
     signe: "boussole",
@@ -68,13 +68,16 @@ export const RESERVE = ["#0e6b6f", "#8c1d3a", "#45566b", "#7a5a12", "#b04a72"];
 
 const signe = (app: App) => `<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s-anneau"/>${app.signe ? `<use href="#s-${app.signe}"/>` : ""}</svg>`;
 
+/** Le bouton (ou le lien) vers la version en ligne. */
+export const essayer = ({ lien }: App): string => (lien ? `<a class="${lien.simple ? "savoir" : "essayer"}" href="${lien.adresse}">${lien.texte}</a>` : "");
+
 /** Un grand bloc par application. */
 export const blocs = (apps: App[]): string =>
   apps
     .map(
       (a) =>
         `<section class="appli" id="${a.id}" style="--teinte:${a.teinte};--point:#fff;--seconde:'${a.seconde}'">` +
-        `<div class="texte">${signe(a)}<h2>${a.nom}</h2><p>${a.description}</p><p class="etat">${a.etat}</p><p class="actions">${a.lien ? `<a class="essayer" href="${a.lien.adresse}">${a.lien.texte}</a>` : ""}<a class="savoir" href="${a.id}.html" aria-label="En savoir plus sur ${a.nom}">En savoir plus</a></p></div>` +
+        `<div class="texte">${signe(a)}<h2>${a.nom}</h2><p>${a.description}</p><p class="etat">${a.etat}</p><p class="actions">${essayer(a)}<a class="savoir" href="${a.id}.html" aria-label="En savoir plus sur ${a.nom}">En savoir plus</a></p></div>` +
         (a.image ? `<div class="image">${capture(a.image)}</div>` : "") +
         `</section>`,
     )

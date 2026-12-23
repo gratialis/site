@@ -1,6 +1,6 @@
 // Écrit une page par application dans dist/, après construire.ts : npm run build
 import { readFileSync, writeFileSync } from "node:fs";
-import { APPS, type App } from "./apps.ts";
+import { APPS, essayer, type App } from "./apps.ts";
 import { capture, type Capture } from "./capture.ts";
 import { FICHES, type Fiche } from "./fiches.ts";
 import { GRAND, anneau, logo } from "./logo.ts";
@@ -52,7 +52,7 @@ for (const app of APPS) {
     seconde: app.seconde,
     symboles,
     signe: signe(app),
-    essayer: app.lien ? `<a class="essayer" href="${app.lien.adresse}">${app.lien.texte}</a>` : "",
+    essayer: essayer(app),
     image: entete ? image(entete, true) : "",
     promesse: typo(fiche.promesse),
     pourquoi: paragraphes(fiche.pourquoi),
