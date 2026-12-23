@@ -77,7 +77,7 @@ export const blocs = (apps: App[]): string =>
     .map(
       (a) =>
         `<section class="appli" id="${a.id}" style="--teinte:${a.teinte};--point:#fff;--seconde:'${a.seconde}'">` +
-        `<div class="texte">${signe(a)}<h2>${a.nom}</h2><p>${a.description}</p><p class="etat">${a.etat}</p><p class="actions">${essayer(a)}<a class="savoir" href="${a.id}.html" aria-label="En savoir plus sur ${a.nom}">En savoir plus</a></p></div>` +
+        `<div class="texte">${signe(a)}<h2>${a.nom}</h2><p>${a.description}</p><p class="etat">${a.etat}</p><p class="actions">${essayer(a)}<a class="savoir entier" href="${a.id}.html" aria-label="En savoir plus sur ${a.nom}">En savoir plus</a></p></div>` +
         (a.image ? `<div class="image">${capture(a.image)}</div>` : "") +
         `</section>`,
     )

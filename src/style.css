@@ -56,6 +56,11 @@ nav a:hover { text-decoration: underline; }
 #apps { background: var(--plomb); padding: 8px; display: grid; gap: 8px; }
 .appli { background: var(--teinte); color: #fff; border-radius: 12px; display: grid; grid-template-columns: 1fr 1fr; min-height: 440px; overflow: hidden; --marge: max(32px, calc((100vw - 1112px) / 2)); }
 .appli > * { min-width: 0; }
+/* Tout le bloc mène à la page de l'application : le lien « En savoir plus » s'étend dessus, l'autre lien reste au-dessus. */
+.appli { position: relative; }
+.entier::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.appli .actions a:not(.entier) { position: relative; z-index: 2; }
+.appli:has(.entier:hover) h2 { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 7px; }
 .appli:first-child { border-top-right-radius: 140px; }
 .appli:last-child { border-bottom-left-radius: 140px; }
 .appli .texte { padding: 56px 40px 56px var(--marge); display: flex; flex-direction: column; justify-content: center; }
