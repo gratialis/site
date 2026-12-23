@@ -13,3 +13,8 @@ open dist/index.html dist/planche.html
 - `public/avatar-1024.png` : l'image de profil de l'organisation (G blanc sur encre), capture de `dist/avatar.svg`.
 - `src/planche.html` : la direction artistique. `src/pistes.html` : les essais qui y ont mené.
 - Les polices sont servies par le site, sous licence OFL.
+
+## Branches
+
+- `develop` : préproduction, publiée à chaque push sur <https://gratialis.github.io/site/> (`.github/workflows/preprod.yml`).
+- `main` : production, pas encore hébergée. Rien n'en part vers GitHub Pages.
