@@ -15,7 +15,7 @@
 .presenter .etat { opacity: .85; font-size: 18px; }
 .presenter .essayer { display: inline-block; }
 .presenter .image { display: grid; place-items: end center; padding-top: 48px; }
-.presenter .telephone { width: 290px; height: 440px; }
+.presenter .telephone { --large: 310px; height: 470px; }
 /* Une capture large s'arrête avant l'arrondi du bandeau. */
 .presenter .ecran { width: calc(100% - 72px); height: auto; aspect-ratio: 3 / 2; justify-self: start; }
 
@@ -29,7 +29,7 @@
 .bande > * { min-width: 0; }
 .montrer { background: var(--teinte); border-radius: 12px; padding: 48px 32px 0; display: grid; place-items: end center; overflow: hidden; }
 .bande:nth-of-type(odd) .montrer { order: -1; }
-.montrer .telephone { height: 420px; }
+.montrer .telephone { --large: 300px; height: 450px; }
 .montrer .ecran { height: auto; }
 .gestes { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 64px; padding-bottom: 88px; }
 .gestes h2 { font-size: 30px; margin-bottom: 12px; }
@@ -59,7 +59,7 @@
   .presenter .texte svg { width: 72px; margin-bottom: 20px; }
   .presenter p { font-size: 18px; }
   .presenter .image { padding-top: 32px; }
-  .presenter .telephone { width: 250px; height: 340px; }
+  .presenter .telephone { --large: 264px; height: 370px; }
   .presenter .ecran { width: calc(100% - 56px); }
   .raison { padding-top: 60px; padding-bottom: 60px; }
   .raison .promesse { font-size: 28px; }
@@ -67,7 +67,7 @@
   .bande:nth-of-type(odd) .montrer { order: 0; }
   .bande h2, .pratique h2 { font-size: 30px; }
   .montrer { padding: 32px 20px 0; }
-  .montrer .telephone { width: 240px; height: 350px; }
+  .montrer .telephone { --large: 256px; height: 380px; }
   .gestes { gap: 34px; padding-bottom: 60px; }
   .gestes h2 { font-size: 26px; }
   .pratique { padding-bottom: 72px; }

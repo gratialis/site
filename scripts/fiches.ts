@@ -1,15 +1,17 @@
 // Le texte des pages de chaque application (theophile.html, calendrier.html…). La clé est l'`id` de l'application dans apps.ts.
 // N'écrire que ce qui existe, ou le dire au futur. Aucun texte sous droits recopié ici.
+import type { Capture } from "./capture.ts";
+
 interface Etape {
   titre: string;
   texte: string[];
-  image?: { fichier: string; alt: string; forme: "telephone" | "ecran" };
+  image?: Capture;
 }
 export interface Fiche {
   /** La phrase qui dit à quoi sert l'application. */
   promesse: string;
   /** L'image du haut de page, si celle de apps.ts ne convient pas. */
-  entete?: Etape["image"];
+  entete?: Capture;
   pourquoi: string[];
   etapes: Etape[];
   /** « En pratique » : ce qu'on veut savoir avant de l'essayer. */

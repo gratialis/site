@@ -1,5 +1,7 @@
 // Les applications de Gratialis. Ajouter une application = ajouter une entrée ici :
 // son grand carreau s'ajoute à la suite des autres. Écrire aussi le texte de sa page dans fiches.ts.
+import { capture, type Capture } from "./capture.ts";
+
 export interface App {
   id: string;
   nom: string;
@@ -11,7 +13,7 @@ export interface App {
   seconde: string;
   /** Son signe au centre de l'anneau : une clé de signes.ts. */
   signe: string;
-  image?: { fichier: string; alt: string; forme: "telephone" | "ecran" };
+  image?: Capture;
   /** Où l'essayer, quand une version est en ligne. */
   lien?: { adresse: string; texte: string };
 }
@@ -73,7 +75,7 @@ export const blocs = (apps: App[]): string =>
       (a) =>
         `<section class="appli" id="${a.id}" style="--teinte:${a.teinte};--point:#fff;--seconde:'${a.seconde}'">` +
         `<div class="texte">${signe(a)}<h2>${a.nom}</h2><p>${a.description}</p><p class="etat">${a.etat}</p><p class="actions">${a.lien ? `<a class="essayer" href="${a.lien.adresse}">${a.lien.texte}</a>` : ""}<a class="savoir" href="${a.id}.html" aria-label="En savoir plus sur ${a.nom}">En savoir plus</a></p></div>` +
-        (a.image ? `<div class="image"><img class="${a.image.forme}" src="ecrans/${a.image.fichier}" alt="${a.image.alt}" loading="lazy"></div>` : "") +
+        (a.image ? `<div class="image">${capture(a.image)}</div>` : "") +
         `</section>`,
     )
     .join("\n    ");

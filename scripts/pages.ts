@@ -1,6 +1,7 @@
 // Écrit une page par application dans dist/, après construire.ts : npm run build
 import { readFileSync, writeFileSync } from "node:fs";
 import { APPS, type App } from "./apps.ts";
+import { capture, type Capture } from "./capture.ts";
 import { FICHES, type Fiche } from "./fiches.ts";
 import { GRAND, anneau, logo } from "./logo.ts";
 import { SIGNES } from "./signes.ts";
@@ -17,7 +18,7 @@ const symboles =
 const typo = (texte: string) => texte.replace(/ ([;:?!»])/g, "\u00a0$1").replaceAll("« ", "«\u00a0");
 const signe = (app: App) => `<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s-anneau"/><use href="#s-${app.signe}"/></svg>`;
 const paragraphes = (textes: string[]) => textes.map((t) => `<p>${typo(t)}</p>`).join("");
-const image = (i: { fichier: string; alt: string; forme: string }) => `<img class="${i.forme}" src="ecrans/${i.fichier}" alt="${typo(i.alt)}" loading="lazy">`;
+const image = (c: Capture, immediate = false) => capture({ ...c, alt: typo(c.alt) }, immediate);
 
 /** Avec une image : une grande bande. Sans image : une simple entrée de liste. Les entrées qui se suivent sont groupées. */
 function etapes(fiche: Fiche): string {
@@ -52,7 +53,7 @@ for (const app of APPS) {
     symboles,
     signe: signe(app),
     essayer: app.lien ? `<a class="essayer" href="${app.lien.adresse}">${app.lien.texte}</a>` : "",
-    image: entete ? image(entete).replace(' loading="lazy"', "") : "",
+    image: entete ? image(entete, true) : "",
     promesse: typo(fiche.promesse),
     pourquoi: paragraphes(fiche.pourquoi),
     etapes: etapes(fiche),
