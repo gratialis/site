@@ -1,5 +1,5 @@
 // Les applications de Gratialis. Ajouter une application = ajouter une entrée ici :
-// son grand carreau s'ajoute à la suite des autres.
+// son grand carreau s'ajoute à la suite des autres. Écrire aussi le texte de sa page dans fiches.ts.
 export interface App {
   id: string;
   nom: string;
@@ -72,7 +72,7 @@ export const blocs = (apps: App[]): string =>
     .map(
       (a) =>
         `<section class="appli" id="${a.id}" style="--teinte:${a.teinte};--point:#fff;--seconde:'${a.seconde}'">` +
-        `<div class="texte">${signe(a)}<h2>${a.nom}</h2><p>${a.description}</p><p class="etat">${a.etat}</p>${a.lien ? `<a class="essayer" href="${a.lien.adresse}">${a.lien.texte}</a>` : ""}</div>` +
+        `<div class="texte">${signe(a)}<h2>${a.nom}</h2><p>${a.description}</p><p class="etat">${a.etat}</p><p class="actions">${a.lien ? `<a class="essayer" href="${a.lien.adresse}">${a.lien.texte}</a>` : ""}<a class="savoir" href="${a.id}.html" aria-label="En savoir plus sur ${a.nom}">En savoir plus</a></p></div>` +
         (a.image ? `<div class="image"><img class="${a.image.forme}" src="ecrans/${a.image.fichier}" alt="${a.image.alt}" loading="lazy"></div>` : "") +
         `</section>`,
     )

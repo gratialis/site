@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{nom}} · Gratialis</title>
+<meta name="description" content="{{description}}">
+<!-- Préprod : à retirer à la mise en ligne. -->
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="preload" href="polices/ysabeau-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="fiche.css">
+</head>
+<body class="accueil fiche" style="--teinte:{{teinte}};--seconde:'{{seconde}}';--point:#fff">
+{{symboles}}
+<header class="entree">
+  <div class="w barre">
+    <a class="marque" href="index.html"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s-logo"/></svg>Gratialis</a>
+    <a class="retour" href="index.html#apps">Toutes les applications</a>
+  </div>
+  <div class="w presenter">
+    <div class="texte">
+      {{signe}}
+      <h1>{{nom}}</h1>
+      <p>{{description}}</p>
+      <p class="etat">{{etat}}</p>
+      {{essayer}}
+    </div>
+    <div class="image">{{image}}</div>
+  </div>
+</header>
+
+<main>
+  <section class="w raison">
+    <p class="promesse">{{promesse}}</p>
+    <div>{{pourquoi}}</div>
+  </section>
+
+  {{etapes}}
+
+  <section class="w pratique">
+    <h2>En pratique</h2>
+    <div><dl>{{pratique}}</dl>{{credits}}</div>
+  </section>
+
+  <nav class="autres" aria-label="Les autres applications">{{autres}}</nav>
+</main>
+
+<footer class="pied">
+  <div class="w">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s-logo"/></svg>
+    <div><b>Gratialis</b><p>Association en cours de création.</p><p><a href="https://github.com/gratialis">Notre code sur GitHub</a></p></div>
+  </div>
+</footer>
+</body>
+</html>

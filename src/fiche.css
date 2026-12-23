@@ -1,0 +1,75 @@
+/* La page d'une application : sa couleur en haut, puis le texte dans sa seconde police. Complète style.css. */
+.fiche { --lien: var(--teinte); }
+.fiche main p, .fiche main dd, .entree p { font-family: var(--seconde), system-ui, sans-serif; }
+.fiche main p, .fiche main dd { font-size: 18px; }
+
+.entree { background: var(--teinte); color: #fff; border-bottom-right-radius: 140px; overflow: hidden; }
+.retour { text-decoration: none; }
+.retour:hover { text-decoration: underline; }
+.presenter { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; min-height: 520px; }
+.presenter > * { min-width: 0; }
+.presenter .texte { align-self: center; padding: 56px 0 72px; }
+.presenter .texte svg { width: 96px; margin-bottom: 26px; }
+.presenter h1 { font-size: clamp(46px, 6.4vw, 88px); font-weight: 700; line-height: .98; letter-spacing: -.02em; margin: 0 0 22px; text-wrap: balance; }
+.presenter p { font-size: 20px; margin: 0 0 12px; max-width: 27em; }
+.presenter .etat { opacity: .85; font-size: 18px; }
+.presenter .essayer { display: inline-block; }
+.presenter .image { display: grid; place-items: end center; padding-top: 48px; }
+.presenter .telephone { width: 290px; height: 440px; }
+/* Une capture large s'arrête avant l'arrondi du bandeau. */
+.presenter .ecran { width: calc(100% - 72px); justify-self: start; }
+
+.raison { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 64px; padding-top: 96px; padding-bottom: 96px; }
+.raison .promesse { font: 600 36px/1.2 var(--titres); letter-spacing: -.01em; margin: 0; text-wrap: pretty; }
+.raison div p { margin: 0 0 16px; max-width: 34em; }
+
+.bande h2, .gestes h2, .pratique h2 { font-size: 36px; font-weight: 600; line-height: 1.1; margin: 0 0 16px; text-wrap: balance; }
+.bande p, .gestes p { margin: 0 0 14px; max-width: 32em; }
+.bande { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; padding-bottom: 72px; }
+.bande > * { min-width: 0; }
+.montrer { background: var(--teinte); border-radius: 12px; padding: 48px 32px 0; display: grid; place-items: end center; overflow: hidden; }
+.bande:nth-of-type(odd) .montrer { order: -1; }
+.montrer .telephone { height: 420px; }
+.montrer .ecran { height: auto; }
+.gestes { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 64px; padding-bottom: 88px; }
+.gestes h2 { font-size: 30px; margin-bottom: 12px; }
+
+.pratique { display: grid; grid-template-columns: 1fr 2fr; gap: 28px 64px; padding-top: 24px; padding-bottom: 104px; }
+.pratique dl { margin: 0; }
+.pratique dl div { display: grid; grid-template-columns: 11em 1fr; gap: 24px; padding: 18px 0; border-top: 1px solid var(--filet); }
+.pratique dl div:last-child { border-bottom: 1px solid var(--filet); }
+.pratique dt { font: 600 22px/1.3 var(--titres); }
+.pratique dd { margin: 0; }
+.fiche main .credits { font-size: 15px; color: var(--doux); margin: 20px 0 0; }
+
+.autres { background: var(--plomb); padding: 8px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.autres a { background: var(--teinte); color: #fff; border-radius: 12px; padding: 36px 32px 40px; text-decoration: none; }
+.autres a:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.autres a:focus-visible { outline-color: #fff; outline-offset: -8px; }
+.autres svg { width: 60px; margin-bottom: 20px; }
+.autres b { display: block; font: 600 32px/1.05 var(--titres); margin-bottom: 10px; }
+.autres span { font-size: 18px; line-height: 1.45; }
+
+@media (max-width: 900px) {
+  .entree { border-bottom-right-radius: 90px; }
+  .retour { display: none; }
+  .presenter, .raison, .bande, .gestes, .pratique, .autres { grid-template-columns: 1fr; }
+  .presenter { gap: 0; min-height: 0; }
+  .presenter .texte { padding: 44px 0 8px; }
+  .presenter .texte svg { width: 72px; margin-bottom: 20px; }
+  .presenter p { font-size: 18px; }
+  .presenter .image { padding-top: 32px; }
+  .presenter .telephone { width: 250px; height: 340px; }
+  .presenter .ecran { width: calc(100% - 56px); height: 220px; }
+  .raison { padding-top: 60px; padding-bottom: 60px; }
+  .raison .promesse { font-size: 28px; }
+  .bande { gap: 26px; padding-bottom: 60px; }
+  .bande:nth-of-type(odd) .montrer { order: 0; }
+  .bande h2, .pratique h2 { font-size: 30px; }
+  .montrer { padding: 32px 20px 0; }
+  .montrer .telephone { width: 240px; height: 350px; }
+  .gestes { gap: 34px; padding-bottom: 60px; }
+  .gestes h2 { font-size: 26px; }
+  .pratique { padding-bottom: 72px; }
+  .pratique dl div { grid-template-columns: 1fr; gap: 4px; }
+}
